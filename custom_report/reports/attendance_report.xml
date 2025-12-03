@@ -1,0 +1,118 @@
+<odoo>
+    <!-- Report Action Definition -->
+    <record id="action_report_student_attendance" model="ir.actions.report">
+        <field name="name">Student Attendance Report</field>
+        <field name="model">attendance.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report.report_student_attendance_template</field>
+        <field name="report_file">custom_report.report_student_attendance_template</field>
+        <field name="print_report_name">'Attendance Report - %s' % (object.attendance_id.name)</field>
+        <field name="binding_model_id" ref="model_attendance_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- QWeb Report Template -->
+
+
+    <template id="report_student_attendance_template">
+    <t t-call="web.html_container">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <table class="table table-sm table-bordered mt32">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Student Name</th>
+                            <th class="text-left">Class/Division</th>
+                            
+                            <t t-foreach="all_dates" t-as="date">
+                                <th class="text-center">
+                                    <span t-esc="date.strftime('%a')"/>
+                                    <br/>
+                                    <span t-esc="date.strftime('%d/%m')"/>
+                                </th>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="report_data" t-as="student_data">
+                            <tr>
+                                <td><span t-esc="student_data['student_name']"/></td>
+                                
+                                <td><span t-esc="student_data['class_name']"/> / <span t-esc="student_data['division_name']"/></td>
+
+                                <t t-foreach="all_dates" t-as="date">
+                                    <t t-set="date_str" t-value="date.strftime('%Y-%m-%d')"/>
+                                    <t t-set="attendance_info" t-value="student_data['attendance_by_day'].get(date_str, {'status': 'N/A'})"/>
+                                    <t t-set="status_value" t-value="attendance_info['status']"/>
+
+                                    <td class="text-center">
+                                        <t t-if="status_value in ['Present', 'attending']">
+                                            <span style="color: green; font-weight: bold;" t-esc="status_value"/>
+                                        </t>
+                                        <t t-elif="status_value in ['Absent', 'Absent (Full Day)', 'Absent (Half Day)', 'absence']">
+                                            <span style="color: red; font-weight: bold;" t-esc="status_value"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="status_value"/>
+                                        </t>
+                                    </td>
+                                </t>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </t>
+</template>
+
+
+
+
+
+  <!--   <template id="report_student_attendance_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <table class="table table-sm table-bordered mt32">
+                        <thead>
+                            <tr>
+                                <th class="text-left">Student Name</th>
+                                <th class="text-left">Class/Division</th>
+                                <th class="text-center">Date</th>
+                                <th class="text-center">Day</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report_data" t-as="student_data">
+                                <t t-foreach="all_dates" t-as="date">
+                                    <t t-set="date_str" t-value="date.strftime('%Y-%m-%d')"/>
+                                    <t t-set="attendance_info" t-value="student_data['attendance_by_day'].get(date_str, {'status': 'N/A', 'day_name': date.strftime('%a')})"/>
+                                    
+                                    <tr>
+                                        <td><span t-esc="student_data['student_name']"/></td>
+                                        <td><span t-esc="student_data['class_name']"/> / <span t-esc="student_data['division_name']"/></td>
+                                        
+                                        <td class="text-center"><span t-esc="date" t-options='{"widget": "date", "format": "dd/MM/yyyy"}'/></td>
+                                        
+                                        <td class="text-center"><span t-esc="date.strftime('%a')"/></td>
+                                        
+                                        <td class="text-center"><span t-esc="attendance_info['status']"/></td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+ -->
+
+
+
+
+
+
+</odoo>

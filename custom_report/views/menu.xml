@@ -1,0 +1,13 @@
+<odoo>
+    <!-- 1. Main Menu Item (Top-level App Menu) -->
+    <menuitem id="menu_education_reports_root"
+              name="Attendance Report"
+              sequence="100"/>
+
+    <!-- 2. Menu Item (Opens the Wizard) -->
+    <menuitem id="menu_student_attendance_report"
+              name="Student Attendance Report"
+              parent="menu_education_reports_root"
+              action="action_attendance_report_wizard"
+              sequence="10"/>
+</odoo>
